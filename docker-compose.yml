@@ -1,0 +1,15 @@
+services:
+  dev:
+    build: .
+    container_name: arch-nvim-dev
+    volumes:
+      - .:/workspace
+      - /Users/adamnielsen/.config/nvim:/root/.config/nvim
+      # Ta bort denna linje så containern får sin egen plugin-data:
+      # - /Users/adamnielsen/.local/share/nvim:/root/.local/share/nvim
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    ports:
+      - "3000:3000"
+    command: sleep infinity
